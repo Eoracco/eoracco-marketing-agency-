@@ -32,7 +32,7 @@
     cookies: { en: 'Cookies', zh: 'Cookie 说明' },
     agency: { en: 'Agency', zh: '营销服务' },
     customTab: { en: 'Custom', zh: '企业定制' },
-    switchLabel: { en: 'Switch between EORACCO Agency and EORACCO Custom', zh: '切换 EORACCO 营销服务 / 企业定制' },
+    switchLabel: { en: 'Switch between EORACCO Agency, EORACCO Custom and the motion library', zh: '切换 EORACCO 营销服务 / 企业定制 / 动效库' },
     custom: { en: 'EORACCO Custom · Branded merch', zh: 'EORACCO Custom · 企业定制' },
     library: { en: 'Motion library · Free effects', zh: '动效库 · 免费动效' },
     libraryNav: { en: 'Library', zh: '动效库' },
@@ -57,10 +57,10 @@
       <div class="site-switch" role="group" aria-label="${tx(T.switchLabel)}">
         <a class="is-on" href="${HREF.top}" aria-current="true">${tx(T.agency)}</a>
         <a href="custom/">${tx(T.customTab)}</a>
+        <a href="library/">${tx(T.libraryNav)}</a>
       </div>
       <nav class="nav-links" aria-label="Primary">
         ${cats}
-        <a class="nav-link" href="library/">${tx(T.libraryNav)}</a>
         <a class="nav-link" href="${HREF.pricing}">${tx(T.pricing)}<span class="nav-count" ${count ? '' : 'hidden'}>${count}</span></a>
         <a class="nav-link cta-mini" href="${HREF.contact}">${tx(T.book)}</a>
       </nav>
@@ -113,7 +113,6 @@
             ${c.services.map((s) => `<li><a href="${svcHref(c, s)}">${tx(s.name)}<span class="sheet-price">${EO.priceText(s.price)}</span></a></li>`).join('')}
           </ul>
         </div>`).join('')}
-        <a class="sheet-link" href="library/">${tx(T.libraryNav)}</a>
         <a class="sheet-link" href="${HREF.pricing}">${tx(T.pricing)}</a>
         <a class="btn btn-primary sheet-cta" href="${HREF.contact}">${tx(T.book)}</a>
       </div>

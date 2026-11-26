@@ -1919,6 +1919,25 @@ body.lang-bi .legal-kz::before { content: " "; }
   .site-switch { margin-left: -4px; }
   .site-switch a { padding: 3px 8px; font-size: 11px; }
 }
+/* three tabs (Agency / Custom / Library) beside the logo have to fit a 402px phone */
+@media (max-width: 480px) {
+  .nav-inner { gap: 6px; }
+  .nav-inner > .brand { font-size: 15px; gap: 6px; letter-spacing: 0.02em; }
+  .nav-inner > .brand { font-size: 14px; gap: 5px; letter-spacing: 0.01em; }
+  .site-switch { margin-left: 0; }
+  .site-switch a { padding: 3px 5px; font-size: 10.5px; }
+  .nav-inner > .lang-toggle button { padding: 4px 5px; font-size: 11px; }
+  .nav-inner > .nav-burger { flex: none; }
+}
+@media (max-width: 400px) {
+  .nav-inner { gap: 4px; }
+  .nav-inner > .brand { font-size: 13px; gap: 4px; letter-spacing: 0; }
+  .site-switch a { padding: 3px 4px; font-size: 10px; }
+  .nav-inner > .lang-toggle button { padding: 4px; font-size: 10.5px; }
+}
+@media (max-width: 380px) {
+  .nav-inner > .brand { font-size: 0; gap: 0; }   /* keep the mark, drop the wordmark so the menu button stays on screen */
+}
 @media (max-width: 420px) {
   .brand { font-size: 15px; gap: 7px; letter-spacing: 0.02em; }
   .lang-toggle button { padding: 4px 6px; }

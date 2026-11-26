@@ -38,7 +38,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
 
 .top{position:sticky;top:0;z-index:20;background:rgba(244,243,239,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--rule)}
-.top .wrap{display:flex;align-items:center;height:56px;gap:28px}
+.top .wrap{display:flex;align-items:center;height:56px;gap:20px}
+.brand{display:inline-flex;align-items:center;gap:9px;font:800 17px var(--sans);letter-spacing:.04em;color:var(--ink)}
+.brand-mark{width:10px;height:10px;border-radius:3px;background:#fbbf24;transform:rotate(45deg)}
+.site-switch{flex:none;display:inline-flex;padding:2px;border-radius:980px;background:rgba(118,118,128,.12);margin-left:-8px}
+.site-switch a{padding:4px 11px;border-radius:980px;font-size:12px;font-weight:500;color:#515154;white-space:nowrap;transition:background .3s,color .3s}
+.site-switch a:hover{color:var(--ink)}
+.site-switch a.is-on{background:var(--ink);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .mark{font:600 12px var(--sans);letter-spacing:.32em}
 .mark i{font-style:normal;color:var(--accent)}
 .top nav{display:flex;gap:22px;margin-left:auto;font-size:13.5px;color:var(--muted)}
@@ -218,19 +224,24 @@ textarea.code:focus{outline:2px solid rgba(167,161,255,.7);outline-offset:-2px}
   textarea.code,pre{font-size:12px}
   .search input{font-size:16px}
 }
+@media (max-width:734px){.top .wrap{gap:10px}.site-switch{margin-left:-4px}.site-switch a{padding:3px 8px;font-size:11px}.top nav{display:none}.lang{margin-left:auto}}
+@media (max-width:480px){.top .wrap{gap:6px}.brand{font-size:15px;gap:6px;letter-spacing:.02em}.site-switch{margin-left:0}.site-switch a{padding:3px 6px;font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
-  <a class="mark" href="#">EORACCO <i>MOTION</i></a>
-  <span class="ver">v0.2</span>
+  <a class="brand" href="../" aria-label="EORACCO home"><span class="brand-mark" aria-hidden="true"></span>EORACCO</a>
+  <div class="site-switch" role="group" aria-label="EORACCO Agency, Custom and Library">
+    <a href="../" data-t="tabAgency"></a>
+    <a href="../custom/" data-t="tabCustom"></a>
+    <a class="is-on" href="./" aria-current="true" data-t="tabLibrary"></a>
+  </div>
   <nav>
     <a class="keep" href="#effects" data-t="navEffects"></a>
     <a href="#start" data-t="navStart"></a>
     <a href="#easing" data-t="navEasing"></a>
-    <a class="keep" href="../" data-t="home"></a>
   </nav>
   <button class="lang" id="lang" aria-label="Switch language"></button>
 </div></header>
@@ -371,6 +382,7 @@ var S={
   needTokens:['the three colour tokens','三个颜色变量'],
   needGsap:[' and GSAP 3.14 with MorphSVG, loaded by the two script tags in the HTML','，以及 GSAP 3.14 和 MorphSVG（HTML 里的两个 script 标签会加载）'],
   oneFile:['One file','完整文件'],edited:['Preview updated','预览已更新'],downloaded:['Saved to your downloads','已保存到下载文件夹'],
+  tabAgency:['Agency','营销服务'],tabCustom:['Custom','企业定制'],tabLibrary:['Library','动效库'],
   langBtn:['中文','EN']
 };
 var lang='en';

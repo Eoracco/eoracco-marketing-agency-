@@ -37,6 +37,7 @@
     sub: L('Custom', '企业定制'),
     agency: L('Agency', '营销服务'),
     customTab: L('Custom', '企业定制'),
+    libraryTab: L('Library', '动效库'),
     switchLabel: L('Switch between EORACCO Agency and EORACCO Custom', '切换 EORACCO 营销服务 / 企业定制'),
     navProducts: L('Products', '产品'),
     navWho: L('Who it’s for', '适合谁'),
@@ -243,6 +244,7 @@
       <div class="site-switch gnav-brand" role="group" aria-label="${tx(T.switchLabel)}">
         <a href="${SITE}">${tx(T.agency)}</a>
         <a class="is-on" href="${onHome ? '#top' : ROOT}" aria-current="true">${tx(T.customTab)}</a>
+        <a href="${SITE}library/">${tx(T.libraryTab)}</a>
       </div>
       <nav class="gnav-links" aria-label="Sections">
         <a href="${ROOT}products/" class="${onHome ? '' : 'is-current'}" ${VIEW === 'products' ? 'aria-current="page"' : ''}>${tx(T.navProducts)}</a>
