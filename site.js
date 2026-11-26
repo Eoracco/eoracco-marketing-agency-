@@ -34,6 +34,8 @@
     customTab: { en: 'Custom', zh: '企业定制' },
     switchLabel: { en: 'Switch between EORACCO Agency and EORACCO Custom', zh: '切换 EORACCO 营销服务 / 企业定制' },
     custom: { en: 'EORACCO Custom · Branded merch', zh: 'EORACCO Custom · 企业定制' },
+    library: { en: 'Motion library · Free effects', zh: '动效库 · 免费动效' },
+    libraryNav: { en: 'Library', zh: '动效库' },
   };
   const tx = (o) => EO.tx(o);
   const zhSub = (o) => (EO.isBi() && o ? `<span class="zh-inline">${o.zh}</span>` : '');
@@ -58,6 +60,7 @@
       </div>
       <nav class="nav-links" aria-label="Primary">
         ${cats}
+        <a class="nav-link" href="library/">${tx(T.libraryNav)}</a>
         <a class="nav-link" href="${HREF.pricing}">${tx(T.pricing)}<span class="nav-count" ${count ? '' : 'hidden'}>${count}</span></a>
         <a class="nav-link cta-mini" href="${HREF.contact}">${tx(T.book)}</a>
       </nav>
@@ -110,6 +113,7 @@
             ${c.services.map((s) => `<li><a href="${svcHref(c, s)}">${tx(s.name)}<span class="sheet-price">${EO.priceText(s.price)}</span></a></li>`).join('')}
           </ul>
         </div>`).join('')}
+        <a class="sheet-link" href="library/">${tx(T.libraryNav)}</a>
         <a class="sheet-link" href="${HREF.pricing}">${tx(T.pricing)}</a>
         <a class="btn btn-primary sheet-cta" href="${HREF.contact}">${tx(T.book)}</a>
       </div>
@@ -138,6 +142,7 @@
             <a href="${HREF.process}">${tx(T.howItWorks)}</a>
             <a href="${HREF.contact}">${tx(T.contact)}</a>
             <a href="custom/">${tx(T.custom)}</a>
+            <a href="library/">${tx(T.library)}</a>
             <a href="mailto:eoraccoofficial@gmail.com">eoraccoofficial@gmail.com</a>
           </div>
         </div>
