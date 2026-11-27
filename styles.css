@@ -1262,20 +1262,12 @@ body.lang-zh .cat-title { letter-spacing: 0; max-width: 11em; }
   aspect-ratio: 16 / 8; max-width: 100%; border-radius: 32px; overflow: hidden; background: var(--gray);
 }
 .cat-visual img { width: 100%; height: 116%; object-fit: cover; }
-.cat-visual--web { position: relative; aspect-ratio: 16 / 8.5; background: radial-gradient(70% 80% at 80% 0%, #fff1d1, transparent 60%), linear-gradient(160deg, #f6f6f8, #ececf0); }
-.hv-win { position: absolute; border-radius: 12px; overflow: hidden; background: #0c0d12;
-  box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 40px 80px -30px rgba(20,20,40,.45); }
-.hv-win img { display: block; width: 100%; height: auto; aspect-ratio: 1568 / 737; object-fit: cover; object-position: top center; }
-.hv-win .work-bar { height: 30px; } .hv-win .work-url { height: 19px; font-size: 11px; }
-.hv-back { width: 58%; left: 6%; top: 9%; opacity: .96; }
-.hv-front { width: 62%; right: 6%; top: 25%; }
-.hv-phone.mini-phone { position: absolute; left: 9%; bottom: 0; width: min(190px, 17%); }
-@media (max-width: 834px) {
-  .cat-visual--web { aspect-ratio: 4 / 3.4; }
-  .hv-back { width: 76%; left: 4%; top: 7%; } .hv-front { width: 80%; right: 4%; top: 30%; }
-  .hv-win .work-bar { height: 20px; } .hv-win .work-bar i { width: 7px; height: 7px; } .hv-win .work-url { height: 13px; font-size: 8px; padding: 0 8px; }
-  .hv-phone.mini-phone { width: 26%; left: 6%; border-width: 6px; border-radius: 24px 24px 0 0; }
-}
+/* apps hero: the live wall (ios-wall.js draws it in a shadow root inside .ios-wall-band) */
+.cat-visual--wall { position: relative; aspect-ratio: 16 / 8.6; background: radial-gradient(120% 80% at 50% 0%, #1b1640 0%, #0b0a17 55%, #050507 100%); }
+.cat-visual--wall::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.6)); }
+.ios-wall-band { position: absolute; inset: 0; }
+@media (max-width: 834px) { .cat-visual--wall { aspect-ratio: 4 / 3.6; } }
 .cat-visual--apps {
   aspect-ratio: auto; display: flex; justify-content: center; align-items: flex-end; gap: clamp(16px, 5vw, 64px);
   padding: 48px 16px 0; background: linear-gradient(180deg, #eaf5ff 0%, #f5f5f7 100%);
@@ -1470,12 +1462,6 @@ body.lang-zh .ios-title { letter-spacing: -0.01em; }
 .ios-app b { display: block; font-size: 17px; font-weight: 600; }
 .ios-app small { display: block; font-size: 13px; color: rgba(255,255,255,.55); }
 .ios-app em { font-style: normal; font-size: 13px; color: #93c5fd; margin-top: 2px; }
-/* live wall: a full-width band of ticking Live Activity cards (ios-wall.js draws it in a shadow root) */
-.ios-wall { position: relative; height: clamp(400px, 46vw, 600px); margin-top: clamp(56px, 7vw, 96px);
-  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
-.ios-wall-band { position: absolute; inset: 0; }
-.ios-wall-cap .zh-line { color: rgba(255,255,255,.42); font-size: .82em; }
-.ios-wall-cap { width: min(640px, 100% - 2 * var(--gutter)); margin: 18px auto 0; text-align: center; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.45; color: rgba(255,255,255,.6); text-wrap: balance; }
 .ios-steps { list-style: none; width: min(1120px, 100% - 2 * var(--gutter)); margin: clamp(56px, 7vw, 96px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .ios-steps li { padding: 30px 28px 32px; border-radius: 26px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
 .ios-n { font: 600 13px/1 ui-monospace, "SF Mono", Menlo, monospace; color: rgba(255,255,255,.4); }

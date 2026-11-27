@@ -39,7 +39,7 @@ var CSS = ':host{display:block;position:absolute;inset:0;overflow:hidden;contain
 '.big{font-size:23px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}\n'+
 '.mid{font-size:14px;font-weight:600;white-space:nowrap}\n'+
 '.sub{font-size:10px;color:var(--dim);white-space:nowrap}\n'+
-'.chip{padding:4px 9px;border-radius:99px;font-size:9px;font-weight:600;background:rgba(255,255,255,.1)}\n'+
+'.chip{flex:none;white-space:nowrap;padding:4px 9px;border-radius:99px;font-size:9px;font-weight:600;background:rgba(255,255,255,.1)}\n'+
 '.red{color:var(--red)}.amber{color:var(--amber)}.mint{color:var(--mint)}.blue{color:var(--blue)}.violet{color:var(--violet)}.pink{color:var(--pink)}\n'+
 '.live{width:6px;height:6px;border-radius:50%;background:var(--red);animation:blink 1.2s ease-in-out infinite}\n'+
 '@keyframes blink{50%{opacity:.25}}\n'+
