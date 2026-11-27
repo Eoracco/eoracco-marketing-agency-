@@ -166,6 +166,7 @@
       { n: '02', t: L2('Build', '开发'), d: L2('Native SwiftUI for iPhone and iPad, tested on real devices.', '用 SwiftUI 原生开发 iPhone 与 iPad，在真机上测试。') },
       { n: '03', t: L2('Ship', '上架'), d: L2('App Store listing, screenshots, review and launch.', 'App Store 页面、截图、审核和上线。') },
     ];
+    const WALLCAP = { en: 'Live Activities and widgets, designed and built with the app.', zh: '实时活动和小组件，跟 App 一起设计、一起开发。' };
     return `
     <article class="svc svc--ios" id="${s.id}">
       <span class="ios-glow g1"></span><span class="ios-glow g2"></span><span class="ios-glow g3"></span>
@@ -180,6 +181,10 @@
       <div class="ios-apps">
         ${EO.APPS.map((a) => `<a class="ios-app" href="${a.url}" target="_blank" rel="noopener"><img src="${a.icon}" alt="" /><span><b>${a.name}</b><small>${tx(a.kind)}</small></span><em>${L2('View on the App Store', '在 App Store 查看')}</em></a>`).join('')}
       </div>
+      <div class="ios-wall" aria-hidden="true">
+        <div class="ios-wall-band"></div>
+      </div>
+      <p class="ios-wall-cap">${tx(WALLCAP)}${zhLine(WALLCAP)}</p>
       <ol class="ios-steps">
         ${steps.map((x) => `<li><span class="ios-n">${x.n}</span><b>${x.t}</b><p>${x.d}</p></li>`).join('')}
       </ol>
